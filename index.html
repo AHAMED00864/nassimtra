@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portail étudiant L'INSTI</title>
+  <style>
+    :root{
+      --bg1: #ff9a9e;
+      --bg2: #fad0c4;
+      --accent: #5eead4;
+      --card: rgba(255,255,255,0.85);
+      --glass: rgba(255,255,255,0.12);
+      --text: #0f172a;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      color:var(--text);
+      background: linear-gradient(135deg,var(--bg1), var(--bg2));
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      overflow-y:auto;
+    }
+
+    /* container */
+    .site{
+      width:100%;
+      max-width:1100px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+      border-radius:18px;
+      box-shadow:0 10px 30px rgba(10,10,20,0.15);
+      overflow:hidden;
+      backdrop-filter: blur(6px) saturate(120%);
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      min-height:640px;
+    }
+
+    @media (max-width:900px){
+      .site{grid-template-columns:1fr; max-width:760px;}
+    }
+
+    /* left animated hero */
+    .hero{
+      padding:40px; position:relative; overflow:hidden;
+    }
+    .logo{
+      display:flex; gap:12px; align-items:center; font-weight:700; font-size:18px;
+    }
+    .logo .mark{
+      width:44px; height:44px; border-radius:10px; display:grid; place-items:center;
+      background: linear-gradient(135deg,#6ee7b7,#60a5fa);
+      color:white; font-weight:800; box-shadow:0 6px 18px rgba(16,24,40,0.12);
+    }
+
+    h1{font-size:34px; margin:18px 0 10px; line-height:1.05}
+    p.lead{margin:0 0 22px; opacity:0.95}
+
+    /* animated ribbons */
+    .ribbon{position:absolute; width:260px; height:260px; border-radius:50%; filter:blur(28px); opacity:0.38; transform:translateZ(0);}
+    .r1{right:-80px; top:-40px; background:linear-gradient(90deg,#7c3aed,#06b6d4); animation:float 6s ease-in-out infinite;}
+    .r2{left:-100px; bottom:-60px; width:300px; height:300px; background:linear-gradient(90deg,#f97316,#f43f5e); animation:float 8s ease-in-out infinite reverse;}
+    @keyframes float{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(8deg)}100%{transform:translateY(0) rotate(0)}}
+
+    /* callouts */
+    .features{display:flex; gap:12px; flex-wrap:wrap; margin-top:24px}
+    .chip{background:var(--card); padding:10px 12px; border-radius:12px; box-shadow:0 6px 18px rgba(12,18,34,0.06); font-weight:600}
+
+    /* register card */
+    .panel{
+      padding:22px; margin:16px 0; border-radius:12px; background:var(--card);
+      box-shadow:0 8px 22px rgba(12,18,34,0.06);
+    }
+    label{display:block; font-size:13px; margin-bottom:6px}
+    input[type=text], input[type=email], select{width:100%; padding:10px 12px; border-radius:8px; border:1px solid rgba(12,18,34,0.06);}
+    .row{display:flex; gap:10px}
+    .row .col{flex:1}
+    .btn{display:inline-block; padding:10px 14px; border-radius:10px; font-weight:700; cursor:pointer; border:none}
+    .btn-primary{background:linear-gradient(90deg,#7c3aed,#06b6d4); color:white}
+    .btn-ghost{background:transparent; border:2px solid rgba(15,23,42,0.06)}
+
+    /* right column - messaging */
+    .aside{background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03)); padding:24px; min-width:320px}
+    .messages{height:420px; overflow:auto; padding:8px; border-radius:10px; background:var(--glass); margin-bottom:12px}
+    .msg{background:rgba(255,255,255,0.9); padding:12px; border-radius:10px; margin-bottom:10px; box-shadow:0 6px 12px rgba(12,18,34,0.05)}
+    .meta{font-size:12px; opacity:0.6}
+
+    /* small animation for new message */
+    .msg.new{animation:pop 280ms ease-out}
+    @keyframes pop{0%{transform:scale(0.96); opacity:0}100%{transform:scale(1); opacity:1}}
+
+    footer.small{font-size:12px; opacity:0.7; text-align:center; margin-top:8px}
+
+    /* badges and status */
+    .user-badge{display:inline-block; padding:6px 10px; border-radius:999px; font-weight:700; background:linear-gradient(90deg,#60a5fa,#5eead4); color:white}
+
+    /* subtle floating dots (decor) */
+    .dots{position:absolute; inset:0; pointer-events:none}
+    .dot{position:absolute; width:
